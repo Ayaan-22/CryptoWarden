@@ -2,6 +2,8 @@
 
 Local endpoint file monitoring, durable incident evidence, and guarded operator response.
 
+**Download & Release Portal:** https://ayaan-22.github.io/CryptoWarden/
+
 CryptoWarden watches configured directories for canary integrity events and suspicious multi-file behavior. Its console shows live activity, incident evidence, collection health, and recorded action results. The console and charts work without external fonts, scripts, or cloud services.
 
 **Release status:** hardened monitoring/response candidate. The shipped watchdog collector reports file changes without an authenticated writer identity. Automatic termination is unavailable. This prevents unrelated applications from being killed based on coincidental I/O. Industry deployment qualification is tracked in [the release gates](docs/RELEASE_GATES.md).
@@ -11,6 +13,12 @@ An opt-in [Windows native ETL replay prototype](docs/NATIVE_ATTRIBUTION.md) expl
 ![Console overview using isolated demonstration records](docs/assets/console-desktop.png)
 
 ## Install
+
+### Windows Desktop App (Recommended)
+
+Download `CryptoWarden.exe` from [the release portal](https://ayaan-22.github.io/CryptoWarden/) (or [GitHub Releases](https://github.com/Ayaan-22/CryptoWarden/releases/latest)) and run it directly — no Python installation required. It launches the console in a dedicated app window with a Windows system tray controller.
+
+### From Source (Python)
 
 Windows 10/11 and Python 3.11+ are the primary target. Node 22+ is needed only for dashboard development/browser tests. Linux checks are useful for portability but do not establish Windows field qualification.
 
