@@ -8,6 +8,7 @@ import os
 import signal
 import sys
 import time
+import uuid
 from collections import OrderedDict, deque
 from concurrent.futures import ThreadPoolExecutor
 from copy import deepcopy
@@ -28,21 +29,29 @@ from src.monitoring.honey_pot import safe_root
 from src.monitoring.process_monitor import ProcessMonitor
 from src.response.responder import Responder
 from src.storage import IncidentStore
+from src.utils.app_window import launch_app_window
 from src.utils.dashboard_bridge import DashboardBridge
 from src.utils.process_tools import executable_digest, inspect_process
-from src.utils.runtime import InstanceLock, secure_directory
+from src.utils.runtime import InstanceLock, is_frozen, secure_directory
+from src.utils.tray import TrayController
 
 log = logging.getLogger("cryptowarden")
 
 
 class CryptoWarden:
-    def __init__(self, settings=None, demo=False, reset_policy=False):
+    def __init__(
+        self, settings=None, demo=False, reset_policy=False, open_window=False, enable_tray=False
+    ):
         self.settings = deepcopy(
             settings.data if isinstance(settings, Settings) else settings or Settings.load().data
         )
         cfg = self.settings
         self.demo = demo
         self.reset_policy = reset_policy
+        self.open_window = open_window
+        self.enable_tray = enable_tray
+        self.window_process = None
+        self.tray = None
         self.tracker = ProcessTracker(window=cfg["detection"]["window_seconds"])
         self.behavior = ProcessTracker(window=cfg["detection"]["window_seconds"])
         self.detector = DetectionEngine(cfg["detection"])
@@ -525,7 +534,30 @@ class CryptoWarden:
                             )
             if ticks % 60 == 0:
                 await asyncio.to_thread(self.store.prune)
+            if self.tray is not None:
+                mode_label = "DEMO" if self.demo else self.controls.status.capitalize()
+                self.tray.update_status(
+                    f"CryptoWarden {__version__} — {mode_label}",
+                    paused=self.controls.status == "paused",
+                )
             self.bridge.publish("snapshot", await self.snapshot())
+
+    def _reopen_window(self, url):
+        if self.window_process is None or self.window_process.poll() is not None:
+            self.window_process = launch_app_window(url)
+
+    def _tray_toggle_pause(self):
+        if self.demo or not self.controls.state:
+            return
+        action = "start_monitoring" if self.controls.status == "paused" else "pause_monitoring"
+        cmd = {
+            "command": action,
+            "expected_revision": self.controls.state["revision"],
+            "reason": "System tray action",
+            "pause_minutes": None,
+            "request_id": str(uuid.uuid4()),
+        }
+        asyncio.create_task(self.execute_command(cmd))
 
     async def start(self):
         self.health = "starting"
@@ -546,14 +578,40 @@ class CryptoWarden:
                     loop.add_signal_handler(sig, self.stop_requested.set)
                 except (NotImplementedError, RuntimeError):
                     pass
+            url = f"http://{self.bridge.host}:{self.bridge.port}/"
             print(
-                f"CryptoWarden {__version__} {'DEMO' if self.demo else 'endpoint console'}: http://{self.bridge.host}:{self.bridge.port}/",
+                f"CryptoWarden {__version__} {'DEMO' if self.demo else 'endpoint console'}: {url}",
                 flush=True,
             )
             print(
                 f"Console access key: {self.bridge.auth_token}", flush=True
             )  # Console only, never logged or placed in URLs.
+            if self.open_window:
+                self.window_process = launch_app_window(url)
+                print(
+                    "Desktop app window opened. Close the window or press Ctrl+C to stop.",
+                    flush=True,
+                )
+            if self.enable_tray and os.name == "nt":
+                tray = TrayController(
+                    tooltip=f"CryptoWarden {__version__} — {'DEMO' if self.demo else 'Running'}",
+                    on_open=lambda: loop.call_soon_threadsafe(self._reopen_window, url),
+                    on_toggle_pause=lambda: loop.call_soon_threadsafe(self._tray_toggle_pause),
+                    on_exit=lambda: loop.call_soon_threadsafe(self.stop_requested.set),
+                    auth_token=self.bridge.auth_token,
+                )
+                if tray.start():
+                    self.tray = tray
             while not self.stop_requested.is_set():
+                if self.window_process is not None and self.window_process.poll() is not None:
+                    self.window_process = None
+                    if self.tray is None:
+                        self.stop_requested.set()
+                        break
+                    print(
+                        "Desktop window closed; CryptoWarden continues in the system tray.",
+                        flush=True,
+                    )
                 supervised = [*self.tasks, self.bridge.server_task]
                 if self.process_monitor.task and self.controls.status == "running":
                     supervised.append(self.process_monitor.task)
@@ -589,7 +647,12 @@ class CryptoWarden:
         for task in self.tasks:
             task.cancel()
         await asyncio.gather(*self.tasks, return_exceptions=True)
+        if self.tray is not None:
+            self.tray.stop()
+            self.tray = None
         await self.bridge.stop()
+        if self.window_process is not None and self.window_process.poll() is None:
+            self.window_process.terminate()
         self.entropy_pool.shutdown(wait=False, cancel_futures=True)
         if self.lock:
             self.lock.release()
@@ -635,18 +698,43 @@ class CryptoWarden:
 
 
 def main():
+    default_cmd = "app" if is_frozen() else "check"
     parser = argparse.ArgumentParser(description="CryptoWarden endpoint console")
-    parser.add_argument("command", choices=["start", "check", "demo"], nargs="?", default="check")
+    parser.add_argument(
+        "command", choices=["start", "check", "demo", "app"], nargs="?", default=default_cmd
+    )
     parser.add_argument("--config")
     parser.add_argument(
         "--reset-policy",
         action="store_true",
         help="Reset saved console policy to this startup configuration",
     )
+    parser.add_argument(
+        "--window",
+        "--app",
+        dest="window",
+        action="store_true",
+        help="Open the console in a dedicated desktop app window",
+    )
+    parser.add_argument(
+        "--demo",
+        dest="demo_mode",
+        action="store_true",
+        help="Run in isolated demo mode (for use with the app command)",
+    )
+    parser.add_argument(
+        "--no-tray",
+        dest="no_tray",
+        action="store_true",
+        help="Disable the Windows system tray icon in app mode",
+    )
     args = parser.parse_args()
+    demo = args.command == "demo" or args.demo_mode
+    open_window = args.command == "app" or args.window
+    enable_tray = args.command == "app" and not args.no_tray
     try:
         settings = Settings.load(args.config)
-        if args.command == "demo" and not args.config:
+        if demo and not args.config:
             settings.data["storage"]["directory"] = str(
                 Path(settings.data["storage"]["directory"]).with_name(".cryptowarden-demo")
             )
@@ -669,7 +757,11 @@ def main():
             return
         asyncio.run(
             CryptoWarden(
-                settings, demo=args.command == "demo", reset_policy=args.reset_policy
+                settings,
+                demo=demo,
+                reset_policy=args.reset_policy,
+                open_window=open_window,
+                enable_tray=enable_tray,
             ).start()
         )
     except KeyboardInterrupt:

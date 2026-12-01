@@ -5,7 +5,6 @@ import hmac
 import json
 import secrets
 import time
-from pathlib import Path
 from uuid import UUID
 
 import uvicorn
@@ -13,6 +12,8 @@ from starlette.applications import Starlette
 from starlette.responses import JSONResponse, Response
 from starlette.routing import Route, WebSocketRoute
 from starlette.websockets import WebSocketDisconnect
+
+from src.utils.runtime import bundle_root
 
 HEADERS = {
     "Cache-Control": "no-store",
@@ -51,12 +52,13 @@ class DashboardBridge:
         if ":" in host:
             self.allowed_hosts = {f"[{host}]:{port}", f"localhost:{port}"}
         self.allowed_origins = {f"http://{host}" for host in self.allowed_hosts}
-        self.dashboard_dir = Path(__file__).resolve().parents[2] / "dashboard"
+        self.dashboard_dir = bundle_root() / "dashboard"
         self.assets = {}
         for filename, media in (
             ("index.html", "text/html"),
             ("dashboard.js", "text/javascript"),
             ("dashboard.css", "text/css"),
+            ("favicon.svg", "image/svg+xml"),
         ):
             self.assets["/" if filename == "index.html" else "/" + filename] = (
                 self.dashboard_dir.joinpath(filename).read_bytes(),
@@ -66,6 +68,7 @@ class DashboardBridge:
             Route("/", self.asset),
             Route("/dashboard.js", self.asset),
             Route("/dashboard.css", self.asset),
+            Route("/favicon.svg", self.asset),
             Route("/api/session", self.login, methods=["POST"]),
             Route("/api/session", self.logout, methods=["DELETE"]),
             Route("/api/snapshot", self.snapshot),

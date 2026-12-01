@@ -1,0 +1,40 @@
+{
+  "version": "3.1.0",
+  "released_at": "2026-12-01",
+  "status": "Hardened Monitoring & Response Candidate",
+  "artifacts": [
+    {
+      "id": "windows-exe",
+      "name": "CryptoWarden Desktop App",
+      "filename": "CryptoWarden.exe",
+      "platform": "Windows 10 / 11 (x64)",
+      "badge": "Recommended",
+      "description": "Standalone executable with dedicated desktop app window, Windows system tray controller, and embedded local console.",
+      "url": "https://github.com/Ayaan-22/CryptoWarden/releases/download/v3.1.0/CryptoWarden.exe",
+      "size_bytes": 11497371,
+      "sha256": "779cdd0f1cb460c3a6432b6dbe674cd7fb80b1eddce1d6ed107b87eee80d56ff"
+    },
+    {
+      "id": "python-wheel",
+      "name": "Python Wheel Package",
+      "filename": "cryptowarden-3.1.0-py3-none-any.whl",
+      "platform": "Python 3.11+ (Windows / Linux)",
+      "badge": "CLI & Console",
+      "description": "Built wheel distribution for pip/venv installations with offline console assets included.",
+      "url": "https://github.com/Ayaan-22/CryptoWarden/releases/download/v3.1.0/cryptowarden-3.1.0-py3-none-any.whl",
+      "size_bytes": 68885,
+      "sha256": "40c10ff17eaff1f31aabe6a573f39b9afc26c2fd9c3d3ff472a59c050ede1f3d"
+    },
+    {
+      "id": "source-tarball",
+      "name": "Source Distribution",
+      "filename": "cryptowarden-3.1.0.tar.gz",
+      "platform": "Cross-platform Source",
+      "badge": "Source",
+      "description": "Complete source archive including backend, dashboard, simulator, and test suite.",
+      "url": "https://github.com/Ayaan-22/CryptoWarden/releases/download/v3.1.0/cryptowarden-3.1.0.tar.gz",
+      "size_bytes": 710516,
+      "sha256": "8a4c25710dbaa8d4456eb74c88b22c8f57cefc65b956a4fcac47a47036ee8a7d"
+    }
+  ]
+}

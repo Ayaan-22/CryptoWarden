@@ -9,7 +9,9 @@ from pathlib import Path
 
 import yaml
 
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
+from src.utils.runtime import app_root, bundle_root
+
+PROJECT_ROOT = app_root()
 DEFAULTS = {
     "monitoring": {
         "directories": [str(Path.home() / "Documents")],
@@ -101,9 +103,10 @@ def _strings(section, key):
 
 def load_config(path=None):
     explicit = path is not None or "CRYPTOWARDEN_CONFIG" in os.environ
-    filename = Path(
-        path or os.environ.get("CRYPTOWARDEN_CONFIG", PROJECT_ROOT / "config.yaml")
-    ).absolute()
+    default_cfg = PROJECT_ROOT / "config.yaml"
+    if not default_cfg.exists() and (bundle_root() / "config.yaml").exists():
+        default_cfg = bundle_root() / "config.yaml"
+    filename = Path(path or os.environ.get("CRYPTOWARDEN_CONFIG", default_cfg)).absolute()
     data = deepcopy(DEFAULTS)
     if filename.exists():
         try:
@@ -113,7 +116,10 @@ def load_config(path=None):
             raise ConfigError(f"Cannot load configuration: {filename}: {error}") from error
     elif explicit:
         raise ConfigError(f"Configuration does not exist: {filename}")
-    return validate_config(data, filename.parent)
+    base_dir = (
+        PROJECT_ROOT if (not explicit and filename.parent == bundle_root()) else filename.parent
+    )
+    return validate_config(data, base_dir)
 
 
 def validate_config(overrides, base_directory=None):

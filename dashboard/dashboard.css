@@ -1828,3 +1828,438 @@ body {
 .badge.neutral {
   color: #4f6279;
 }
+
+/* === CryptoWarden 3.1 Obsidian Security Operations Redesign === */
+:root {
+  --bg: #090a0c;
+  --ink: #f3f4f6;
+  --line: #232730;
+  --blue: #10b981;
+  --nav: #0b0d11;
+}
+
+body {
+  background-color: #090a0c;
+  background-image: radial-gradient(
+    rgba(255, 255, 255, 0.03) 1px,
+    transparent 1px
+  );
+  background-size: 24px 24px;
+  color: #f3f4f6;
+}
+
+/* Login & File-Preview Screen */
+.login-screen {
+  background-color: #090a0c;
+  background-image: radial-gradient(
+    rgba(255, 255, 255, 0.035) 1px,
+    transparent 1px
+  );
+  background-size: 24px 24px;
+  color: #f3f4f6;
+}
+.login-brand {
+  color: #f3f4f6;
+}
+.login-brand svg {
+  color: #10b981;
+}
+.login-brand .version {
+  background: rgba(16, 185, 129, 0.12);
+  color: #10b981;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+.login-intro .eyebrow {
+  color: #10b981;
+  letter-spacing: 0.1em;
+}
+.login-intro h1 {
+  color: #f9fafb;
+}
+.login-intro h1 span {
+  color: #34d399;
+}
+.login-intro p,
+.login-assurance {
+  color: #a1a8b3;
+}
+.login-card {
+  background: #111317;
+  border: 1px solid #232730;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  color: #f3f4f6;
+}
+.login-card .section-kicker {
+  color: #10b981;
+}
+.login-card h2 {
+  color: #f9fafb;
+}
+.login-card > p,
+.login-card label,
+.login-note {
+  color: #a1a8b3;
+}
+.login-card input {
+  background: #090a0c;
+  border: 1px solid #2b313d;
+  color: #f3f4f6;
+}
+.login-card input:focus {
+  outline: none;
+  border-color: #10b981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
+}
+
+/* Sidebar & Workspace Chrome */
+.sidebar {
+  background: #0b0d11;
+  border-right: 1px solid #1e222b;
+  color: #9ca3af;
+}
+.brand {
+  color: #f9fafb;
+}
+.brand > svg {
+  color: #10b981;
+}
+.brand small {
+  color: #6b7280;
+}
+.workspace {
+  background: #111317;
+  border-color: #232730;
+  color: #e5e7eb;
+}
+.workspace small {
+  color: #9ca3af;
+}
+.avatar {
+  background: rgba(16, 185, 129, 0.16);
+  color: #34d399;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+.nav-item {
+  color: #9ca3af;
+  border-radius: 8px;
+}
+.nav-item:hover {
+  background: #161920;
+  color: #f3f4f6;
+}
+.nav-item.active {
+  background: rgba(16, 185, 129, 0.12);
+  color: #34d399;
+  box-shadow: inset 3px 0 0 #10b981;
+}
+.engine-tile {
+  background: #111317;
+  border: 1px solid #232730;
+}
+.engine-tile strong {
+  color: #f3f4f6;
+}
+
+/* Topbar & Main Content */
+.topbar {
+  background: rgba(9, 10, 12, 0.88);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid #1e222b;
+}
+.breadcrumb {
+  color: #9ca3af;
+}
+.breadcrumb strong {
+  color: #f3f4f6;
+}
+.connection {
+  color: #a1a8b3;
+}
+.page-heading h1 {
+  color: #f9fafb;
+}
+.heading-dot {
+  color: #10b981;
+}
+.page-heading p,
+.subtle {
+  color: #9ca3af;
+}
+
+/* Cards, Metrics & Panels */
+.panel,
+.metric,
+.posture,
+.control-card,
+.settings-card {
+  background: #111317;
+  border: 1px solid #232730;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+  color: #f3f4f6;
+}
+.metric > div {
+  color: #9ca3af;
+}
+.metric > strong {
+  color: #f9fafb;
+}
+.metric > small {
+  color: #9ca3af;
+}
+.panel-head h2,
+.posture h2,
+.control-heading h2,
+.settings-heading h2 {
+  color: #f9fafb;
+}
+.panel-head {
+  border-bottom-color: #1e222b;
+}
+#demoBanner,
+.banner,
+.banner.demo {
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.34);
+  color: #fde68a;
+}
+#demoBanner strong,
+.banner strong,
+.banner.demo strong {
+  color: #fbbf24;
+}
+#demoBanner span,
+.banner span,
+.banner.demo span {
+  color: #fcd34d;
+}
+.posture.warning {
+  background: #161510;
+  border: 1px solid rgba(245, 158, 11, 0.34);
+}
+.posture.warning .posture-icon {
+  background: rgba(245, 158, 11, 0.16);
+  color: #fbbf24;
+}
+.detail-message {
+  background: #0d1015;
+  border: 1px solid #232730;
+  color: #d1d5db;
+}
+.dialog-actions {
+  background: #0b0d11;
+  border-top: 1px solid #232730;
+}
+.callout,
+.policy-callout {
+  background: #0d1015;
+  border: 1px solid #2b313d;
+  color: #d1d5db;
+}
+.callout strong,
+.policy-callout strong {
+  color: #f3f4f6;
+}
+.coverage-ring circle:first-child {
+  stroke: #232730;
+}
+.coverage-ring strong {
+  color: #f9fafb;
+}
+.coverage-ring span {
+  color: #9ca3af;
+}
+
+/* Buttons */
+.button {
+  background: #161920;
+  border: 1px solid #2b313d;
+  color: #e5e7eb;
+  border-radius: 8px;
+}
+.button:hover:not(:disabled) {
+  background: #1e232d;
+  border-color: #3b4252;
+  color: #ffffff;
+}
+.button.primary {
+  background: #10b981;
+  border-color: #10b981;
+  color: #032219;
+  font-weight: 650;
+}
+.button.primary:hover:not(:disabled) {
+  background: #34d399;
+  border-color: #34d399;
+  color: #032219;
+}
+.button.danger {
+  background: rgba(239, 68, 68, 0.14);
+  border-color: rgba(239, 68, 68, 0.4);
+  color: #fca5a5;
+}
+.button.danger:hover:not(:disabled) {
+  background: rgba(239, 68, 68, 0.24);
+}
+
+/* Badges */
+.badge.ok,
+.badge.blue {
+  background: rgba(16, 185, 129, 0.14);
+  color: #34d399;
+  border: 1px solid rgba(16, 185, 129, 0.28);
+}
+.badge.critical {
+  background: rgba(239, 68, 68, 0.15);
+  color: #fca5a5;
+  border: 1px solid rgba(239, 68, 68, 0.32);
+}
+.badge.high,
+.badge.warn {
+  background: rgba(245, 158, 11, 0.15);
+  color: #fcd34d;
+  border: 1px solid rgba(245, 158, 11, 0.32);
+}
+.badge.medium,
+.badge.neutral {
+  background: #191e29;
+  color: #cbd5e1;
+  border: 1px solid #2b313d;
+}
+
+/* Tables, Lists & Charts */
+th {
+  color: #9ca3af;
+  border-bottom-color: #232730;
+}
+td {
+  color: #e5e7eb;
+  border-bottom-color: #1e222b;
+}
+td strong,
+.detection-title,
+.incident-title {
+  color: #f3f4f6;
+}
+td small,
+.detection-path,
+.actor {
+  color: #9ca3af;
+}
+tr:hover td {
+  background: rgba(255, 255, 255, 0.02);
+}
+.row-open {
+  background: #161920;
+  border: 1px solid #2b313d;
+  color: #e5e7eb;
+}
+.row-open:hover {
+  border-color: #10b981;
+  color: #34d399;
+}
+.activity-item,
+.detail-line {
+  background: #0d1015;
+  border-color: #1e222b;
+  color: #e5e7eb;
+}
+.activity-item time,
+.detail-line > span {
+  color: #9ca3af;
+}
+.chart-grid line {
+  stroke: #232730;
+}
+.chart-line {
+  stroke: #10b981;
+}
+.chart-labels,
+.chart-scale {
+  color: #6b7280;
+}
+.coverage-row {
+  border-bottom-color: #1e222b;
+}
+.coverage-row strong,
+.coverage-note {
+  color: #d1d5db;
+}
+
+/* Inputs, Selects & Textareas */
+input:not([type="checkbox"]),
+select,
+textarea,
+.field input:not([type="checkbox"]),
+.field select,
+.field textarea,
+.settings-fields input:not([type="checkbox"]),
+.settings-fields select,
+.settings-fields textarea,
+.control-body input:not([type="checkbox"]),
+.control-body select,
+.dialog-body input:not([type="checkbox"]),
+.dialog-body select,
+.search input {
+  background: #090a0c;
+  border: 1px solid #2b313d;
+  color: #f3f4f6;
+  border-radius: 7px;
+}
+.settings-fields input:not([type="checkbox"]):focus,
+.settings-fields select:focus,
+.settings-fields textarea:focus,
+.dialog-body input:not([type="checkbox"]):focus,
+.dialog-body select:focus,
+input:not([type="checkbox"]):focus,
+select:focus,
+textarea:focus,
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: #10b981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.16);
+}
+.field label,
+.settings-fields label,
+.actor-review label {
+  color: #cbd5e1;
+}
+.field small,
+.settings-fields small {
+  color: #9ca3af;
+}
+
+/* Drawers, Dialogs & Toast */
+.drawer {
+  background: #111317;
+  border-left: 1px solid #232730;
+  color: #f3f4f6;
+}
+.drawer-head {
+  border-bottom-color: #232730;
+}
+dialog {
+  background: #111317;
+  border: 1px solid #2b313d;
+  color: #f3f4f6;
+  border-radius: 12px;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.72);
+}
+dialog::backdrop {
+  background: rgba(4, 6, 10, 0.76);
+  backdrop-filter: blur(5px);
+}
+.dialog-head {
+  border-bottom-color: #232730;
+}
+.toast {
+  background: #161920;
+  color: #34d399;
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+}
+.main-footer {
+  border-top-color: #1e222b;
+  color: #6b7280;
+}

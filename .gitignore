@@ -58,6 +58,9 @@ system.log*
 
 # Private engine state and generated monitoring artifacts
 .cryptowarden/
+
+# Large release binaries (hosted on GitHub Releases, not Git)
+site/downloads/
 .cryptowarden-*/
 incidents.sqlite3
 incidents.sqlite3-*

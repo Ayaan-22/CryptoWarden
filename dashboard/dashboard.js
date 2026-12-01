@@ -1033,3 +1033,24 @@ document
   .forEach((button) =>
     button.addEventListener("click", () => $(button.dataset.close).close()),
   );
+document.addEventListener("keydown", (event) => {
+  if (!state.snapshot || $("appShell").hidden) return;
+  if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+    event.preventDefault();
+    setView("incidents");
+    const search = $("incidentSearch");
+    if (search) search.focus();
+  } else if (event.altKey && !event.ctrlKey && !event.metaKey) {
+    const map = {
+      1: "overview",
+      2: "incidents",
+      3: "activity",
+      4: "protection",
+      5: "settings",
+    };
+    if (map[event.key]) {
+      event.preventDefault();
+      setView(map[event.key]);
+    }
+  }
+});

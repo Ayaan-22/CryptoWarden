@@ -4,7 +4,26 @@ import csv
 import io
 import os
 import subprocess
+import sys
 from pathlib import Path
+
+
+def is_frozen():
+    return bool(getattr(sys, "frozen", False))
+
+
+def bundle_root():
+    """Return the root directory containing bundled read-only assets."""
+    if is_frozen() and hasattr(sys, "_MEIPASS"):
+        return Path(sys._MEIPASS)
+    return Path(__file__).resolve().parents[2]
+
+
+def app_root():
+    """Return the writable application root (executable dir when frozen, repo root otherwise)."""
+    if is_frozen():
+        return Path(sys.executable).resolve().parent
+    return Path(__file__).resolve().parents[2]
 
 
 def secure_directory(path):
