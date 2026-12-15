@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>CryptoWarden — Endpoint Console</title>
+    <title>CryptoWarden | Endpoint Console</title>
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="stylesheet" href="./dashboard.css" />
-    <script src="./dashboard.js" defer></script>
+    <script src="./dashboard.js" defer blocking="render"></script>
   </head>
   <body>
     <svg class="icon-library" aria-hidden="true">
@@ -56,12 +56,32 @@
           <circle cx="17" cy="12" r="2" />
           <circle cx="7" cy="18" r="2" />
         </symbol>
+        <symbol id="i-sun" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="4" />
+          <path
+            d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"
+          />
+        </symbol>
+        <symbol id="i-moon" viewBox="0 0 24 24">
+          <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z" />
+        </symbol>
       </defs>
     </svg>
     <div id="loginScreen" class="login-screen">
-      <div class="login-brand">
-        <svg><use href="#i-shield" /></svg>CryptoWarden
-        <span class="version">3.1</span>
+      <div class="login-top">
+        <div class="login-brand">
+          <svg><use href="#i-shield" /></svg>CryptoWarden
+          <span class="version">3.1</span>
+        </div>
+        <button
+          type="button"
+          id="loginThemeToggle"
+          class="button theme-toggle"
+          data-theme-toggle
+          aria-label="Switch to light mode"
+        >
+          <svg><use href="#i-sun" /></svg><span>Light mode</span>
+        </button>
       </div>
       <div class="login-layout">
         <div class="login-intro">
@@ -190,7 +210,23 @@
             ><span class="connection"
               ><span id="connectionDot" class="status-dot muted"></span
               ><span id="connectionLabel">Connecting</span></span
+            ><button
+              type="button"
+              id="themeToggle"
+              class="button theme-toggle"
+              data-theme-toggle
+              aria-label="Switch to light mode"
+            >
+              <svg><use href="#i-sun" /></svg><span>Light</span></button
             ><span class="avatar user">LO</span>
+            <button
+              id="compactLock"
+              class="button"
+              aria-label="Lock workspace"
+              title="Lock workspace"
+            >
+              <svg><use href="#i-lock" /></svg>
+            </button>
           </div>
         </header>
         <main>
@@ -232,28 +268,28 @@
                 <div>
                   File events analyzed<svg><use href="#i-folder" /></svg>
                 </div>
-                <strong id="scannedCount">—</strong
+                <strong id="scannedCount">--</strong
                 ><small id="eventRate">Waiting for telemetry</small>
               </article>
               <article class="metric">
                 <div>
                   Open incidents<svg><use href="#i-alert" /></svg>
                 </div>
-                <strong id="incidentCount">—</strong
+                <strong id="incidentCount">--</strong
                 ><small id="incidentHint">Evidence awaiting review</small>
               </article>
               <article class="metric">
                 <div>
                   Confirmed terminations<svg><use href="#i-check" /></svg>
                 </div>
-                <strong id="blockedCount">—</strong
+                <strong id="blockedCount">--</strong
                 ><small>Verified process exits this session</small>
               </article>
               <article class="metric">
                 <div>
                   Healthy canaries<svg><use href="#i-shield" /></svg>
                 </div>
-                <strong id="canaryCount">—</strong
+                <strong id="canaryCount">--</strong
                 ><small id="canaryHint">Integrity coverage</small>
               </article>
             </div>
@@ -334,13 +370,13 @@
                     />
                   </svg>
                   <div>
-                    <strong id="rootCount">—</strong
+                    <strong id="rootCount">--</strong
                     ><span>protected roots</span>
                   </div>
                 </div>
                 <div class="coverage-row">
                   <span>Response policy</span
-                  ><strong id="policyLabel">—</strong>
+                  ><strong id="policyLabel">--</strong>
                 </div>
                 <div class="coverage-row">
                   <span>Automatic termination</span
@@ -365,7 +401,7 @@
                   View all incidents <svg><use href="#i-arrow" /></svg>
                 </button>
               </div>
-              <div class="table-scroll">
+              <div class="table-scroll incident-table">
                 <table>
                   <thead>
                     <tr>
@@ -404,7 +440,7 @@
               ><span id="incidentResultCount" class="subtle"></span>
             </div>
             <section class="panel">
-              <div class="table-scroll">
+              <div class="table-scroll incident-table">
                 <table>
                   <thead>
                     <tr>
@@ -624,13 +660,13 @@
                     <label for="policyMode">Response mode</label
                     ><select id="policyMode" data-policy="response.mode">
                       <option value="alert_only">
-                        Alert only — record incidents
+                        Alert only: record incidents
                       </option>
                       <option value="dry_run">
-                        Dry run — no process termination
+                        Dry run: no process termination
                       </option>
                       <option value="terminate">
-                        Manual termination — operator requested
+                        Manual termination: operator requested
                       </option></select
                     ><label class="checkbox-label" for="policyTree"
                       ><input
@@ -737,7 +773,7 @@
                   </div>
                   <div>
                     <label for="policyEntropy"
-                      >High-entropy threshold (0–8)</label
+                      >High-entropy threshold (0-8)</label
                     ><input
                       id="policyEntropy"
                       type="number"

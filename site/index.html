@@ -3,86 +3,282 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>CryptoWarden 3.1 — Local Ransomware Behavior Monitor</title>
+    <meta name="theme-color" content="#06080b" />
+    <title>CryptoWarden 3.1 | Early-Stage Ransomware Behavior Monitor</title>
     <meta
       name="description"
-      content="Download CryptoWarden 3.1 for Windows and Python: local canary integrity traps, multi-file behavior scoring, and a hardened loopback console."
+      content="Download CryptoWarden 3.1 for Windows and Python: local canary integrity traps, multi-file entropy scoring, native system tray control, and a hardened loopback console."
     />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <script>
+      try {
+        if (localStorage.getItem("cw-site-theme") === "light") {
+          document.documentElement.dataset.theme = "light";
+        }
+      } catch (e) {}
+    </script>
     <link rel="stylesheet" href="./styles.css" />
     <script src="./app.js" defer></script>
   </head>
   <body>
-    <header class="topbar">
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <!-- Ambient architectural background layers -->
+    <div class="bg-stage" aria-hidden="true">
+      <div class="bg-orb bg-orb-1"></div>
+      <div class="bg-orb bg-orb-2"></div>
+      <div class="bg-grid"></div>
+    </div>
+
+    <header class="topbar" id="topbar">
       <div class="wrap topbar-inner">
-        <a href="#top" class="brand">
-          <img src="./favicon.svg" alt="" />
-          <span>CryptoWarden</span>
+        <a href="#top" class="brand" aria-label="CryptoWarden home">
+          <span class="brand-mark">
+            <img src="./favicon.svg" alt="" width="28" height="28" />
+          </span>
+          <span class="brand-name">CryptoWarden</span>
           <span class="ver-tag" id="navVersion">v3.1.0</span>
         </a>
+
         <nav class="nav" aria-label="Primary">
-          <a href="#console">Console</a>
-          <a href="#architecture">Architecture</a>
-          <a href="#downloads">Downloads</a>
-          <a href="#boundaries">Release Gates</a>
+          <a href="#downloads" data-nav="downloads">Downloads</a>
+          <a href="#console" data-nav="console">Console</a>
+          <a href="#architecture" data-nav="architecture">Architecture</a>
+          <a href="#boundaries" data-nav="boundaries">Release Gates</a>
         </nav>
-        <a href="#downloads" class="btn btn-primary btn-xs">Download .exe</a>
+
+        <div class="topbar-actions">
+          <button
+            type="button"
+            id="themeToggle"
+            class="btn btn-ghost btn-xs theme-toggle"
+            data-theme-toggle
+            aria-label="Switch to light mode"
+          >
+            <svg
+              class="ico"
+              id="themeIcon"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="4" />
+              <path
+                d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"
+              />
+            </svg>
+            <span class="theme-label">Light</span>
+          </button>
+          <a
+            href="https://github.com/Ayaan-22/CryptoWarden"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-ghost btn-xs hide-sm"
+            aria-label="View source on GitHub"
+          >
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.48 0-.24-.01-.88-.01-1.72-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.05 1.53 1.05.9 1.56 2.35 1.11 2.92.85.09-.66.35-1.11.63-1.36-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 6.84c.85 0 1.7.12 2.5.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.8-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.59.69.48A10.22 10.22 0 0 0 22 12.23C22 6.58 17.52 2 12 2Z"
+              />
+            </svg>
+            <span>GitHub</span>
+          </a>
+          <a
+            href="#downloads"
+            class="btn btn-primary btn-xs"
+            id="navDownload"
+            aria-label="Download packages"
+          >
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M12 3v12m-4.5-4.5L12 15l4.5-4.5M4 18v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2"
+              />
+            </svg>
+            <span>Download</span>
+          </a>
+          <button
+            type="button"
+            class="mobile-toggle"
+            id="mobileMenuBtn"
+            aria-expanded="false"
+            aria-controls="mobileNav"
+            aria-label="Toggle navigation menu"
+          >
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+      <div class="mobile-nav" id="mobileNav" hidden>
+        <div class="wrap mobile-nav-inner">
+          <a href="#downloads">Downloads &amp; Checksums</a>
+          <a href="#console">Endpoint Console</a>
+          <a href="#architecture">Detection Architecture</a>
+          <a href="#boundaries">Release Gates &amp; FAQ</a>
+          <a
+            href="https://github.com/Ayaan-22/CryptoWarden"
+            target="_blank"
+            rel="noopener noreferrer"
+            >GitHub Repository</a
+          >
+        </div>
       </div>
     </header>
 
-    <main id="top">
+    <main id="main">
+      <div id="top"></div>
+
+      <!-- HERO SECTION -->
       <section class="hero">
         <div class="wrap hero-grid">
-          <div>
-            <div class="status-line">
-              <span class="pulse-dot"></span>
-              <span
-                >LOCAL ENDPOINT MONITOR · 228 TESTS PASSING · ZERO CLOUD</span
-              >
+          <div class="hero-copy" data-reveal>
+            <div class="status-pill">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span>LOCAL MONITORING · NO CLOUD REQUIRED</span>
             </div>
-            <h1>Watch your files. Catch the tripwire.</h1>
+
+            <h1>
+              See the first signs<br />
+              <span class="text-gradient">of ransomware.</span>
+            </h1>
+
             <p class="hero-lead">
-              CryptoWarden runs quietly on your Windows endpoint—guarding
-              protected folders with canary tripwires, multi-file entropy
-              heuristics, and a loopback-only forensic console.
+              CryptoWarden watches the folders you choose for unusual file
+              changes. Get an alert when a canary file changes or a burst of
+              activity looks suspicious. Review the evidence on your device.
             </p>
+
             <div class="hero-cta">
               <a
                 id="heroDownload"
                 href="https://github.com/Ayaan-22/CryptoWarden/releases/download/v3.1.0/CryptoWarden.exe"
-                download
-                class="btn btn-primary"
+                download="CryptoWarden.exe"
+                class="btn btn-primary btn-lg btn-glow"
+                data-dl-trigger="windows-exe"
               >
-                Download CryptoWarden.exe
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M12 3v12m-4.5-4.5L12 15l4.5-4.5M4 18v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2"
+                  />
+                </svg>
+                <span class="dl-btn-label">Download for Windows</span>
+                <span class="btn-pill" id="heroSizeBadge">10.96 MB</span>
               </a>
-              <a href="#console" class="btn btn-ghost">Inspect Console</a>
+
+              <a href="#downloads" class="btn btn-ghost btn-lg">
+                <span>All packages</span>
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 12h14m-5-5 5 5-5 5" />
+                </svg>
+              </a>
             </div>
-            <div class="spec-row">
-              <span>Windows 10 / 11 x64</span>
-              <span>·</span>
-              <span>10.96 MB standalone</span>
-              <span>·</span>
-              <span>System Tray + App Window</span>
-              <span>·</span>
-              <span>SQLite ACL store</span>
+
+            <div class="hero-specs" aria-label="Release specifications">
+              <div class="spec-chip">
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M3 5.5 11 4v7.5H3V5.5Zm9-1.7 9-1.5v9.2h-9V3.8ZM3 12.5h8V20l-8-1.4v-6.1Zm9 0h9v9.2l-9-1.5v-7.7Z"
+                  />
+                </svg>
+                <span>Windows 10 / 11 x64</span>
+              </div>
+              <div class="spec-chip">
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M12 3 4 6v5.5c0 4.9 8 8.5 8 8.5s8-3.6 8-8.5V6l-8-3Z"
+                  />
+                </svg>
+                <span>Desktop &amp; tray</span>
+              </div>
+              <div class="spec-chip">
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="5" y="10" width="14" height="10" rx="2" />
+                  <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+                </svg>
+                <span>Local storage</span>
+              </div>
             </div>
           </div>
 
+          <!-- Interactive Detection & Entropy Telemetry Deck -->
           <div
-            class="sim-box"
-            aria-label="Interactive behavior detection simulator"
+            class="telemetry-deck"
+            data-reveal
+            data-delay="120"
+            aria-label="Interactive behavior detection and entropy telemetry simulator"
           >
-            <div class="sim-head">
-              <span>cw-engine — live detection stream</span>
-              <span id="simBadge" class="sim-badge ok"
-                >HEALTHY · ALERT_ONLY</span
+            <div class="deck-chrome">
+              <div class="deck-title">
+                <span class="traffic-dots" aria-hidden="true">
+                  <i></i><i></i><i></i>
+                </span>
+                <span>Detection simulator</span>
+              </div>
+              <span id="simBadge" role="status" class="sim-badge ok"
+                >HEALTHY · ALERT ONLY</span
               >
             </div>
-            <div class="sim-controls">
-              <div class="sim-score">
-                Threat Score: <strong id="simScore">0 / 100</strong>
+
+            <div class="deck-metrics">
+              <div class="entropy-panel">
+                <div class="metric-head">
+                  <span>FILE ENTROPY</span>
+                  <code id="entropyReadout">3.84 bits/B</code>
+                </div>
+                <canvas
+                  id="entropyCanvas"
+                  width="320"
+                  height="88"
+                  aria-label="Simulated Shannon entropy in bits per byte"
+                ></canvas>
               </div>
-              <div style="display: flex; gap: 0.45rem">
+
+              <div class="score-panel">
+                <div class="score-ring-wrap">
+                  <svg
+                    class="score-ring"
+                    viewBox="0 0 100 100"
+                    aria-hidden="true"
+                  >
+                    <circle class="ring-track" cx="50" cy="50" r="40" />
+                    <circle
+                      class="ring-fill"
+                      id="scoreRing"
+                      cx="50"
+                      cy="50"
+                      r="40"
+                    />
+                  </svg>
+                  <div class="score-center">
+                    <strong id="simScore">0</strong>
+                    <span>RISK</span>
+                  </div>
+                </div>
+                <div class="canary-block">
+                  <div class="metric-head">
+                    <span>CANARIES</span>
+                    <code id="canaryCount">9/9 OK</code>
+                  </div>
+                  <div
+                    class="canary-matrix"
+                    id="canaryMatrix"
+                    aria-hidden="true"
+                  >
+                    <span></span><span></span><span></span> <span></span
+                    ><span></span><span></span> <span></span><span></span
+                    ><span></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="sim-controls">
+              <button type="button" class="btn btn-ghost btn-xs" id="pauseSim">
+                Pause feed
+              </button>
+              <div class="sim-btn-row">
                 <button
                   type="button"
                   id="btnTripCanary"
@@ -95,7 +291,14 @@
                   id="btnMassRename"
                   class="btn btn-ghost btn-xs"
                 >
-                  Simulate .enc Burst
+                  .enc Burst
+                </button>
+                <button
+                  type="button"
+                  id="btnBenignZip"
+                  class="btn btn-ghost btn-xs"
+                >
+                  Benign .zip
                 </button>
                 <button
                   type="button"
@@ -106,20 +309,122 @@
                 </button>
               </div>
             </div>
-            <div class="sim-feed" id="simFeed"></div>
+
+            <div
+              class="sim-feed"
+              id="simFeed"
+              role="region"
+              tabindex="0"
+              aria-label="Simulated file events"
+            ></div>
           </div>
         </div>
       </section>
 
+      <!-- CENTERPIECE DOWNLOAD HUB -->
+      <section id="downloads" class="sec sec-downloads">
+        <div class="wrap">
+          <div class="sec-head" data-reveal>
+            <div>
+              <span class="sec-kicker">01 / PACKAGES &amp; CHECKSUMS</span>
+              <h2>
+                Download CryptoWarden
+                <span class="ver-inline" id="releaseVersionLabel">3.1.0</span>
+              </h2>
+              <p>
+                Choose the Windows app for a standalone install, or get the
+                Python package or source archive. Check your download against
+                its SHA-256 digest before running it.
+              </p>
+            </div>
+            <div class="release-meta-pills" id="releaseMetaPills">
+              <span class="meta-pill">
+                <span class="meta-label">RELEASED</span>
+                <strong id="releaseDateLabel">2026-12-01</strong>
+              </span>
+              <span class="meta-pill">
+                <span class="meta-label">STATUS</span>
+                <strong id="releaseStatusLabel"
+                  >Hardened Monitoring Candidate</strong
+                >
+              </span>
+            </div>
+          </div>
+
+          <!-- Dynamic download hub populated cleanly by app.js -->
+          <div id="downloadContainer" data-reveal data-delay="80"></div>
+
+          <!-- Interactive Quickstart & Verification Terminal -->
+          <div class="cli-panel" data-reveal data-delay="140">
+            <div class="cli-head">
+              <div class="cli-tabs" role="tablist" aria-label="CLI snippets">
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected="true"
+                  class="tab-pill active"
+                  data-cmd="windows"
+                >
+                  Windows .exe
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  class="tab-pill"
+                  data-cmd="verify"
+                >
+                  Verify SHA-256
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  class="tab-pill"
+                  data-cmd="python"
+                >
+                  Python Wheel
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  class="tab-pill"
+                  data-cmd="demo"
+                >
+                  Safe Demo &amp; Sim
+                </button>
+              </div>
+              <button
+                type="button"
+                id="copyCmdBtn"
+                class="btn btn-ghost btn-xs"
+              >
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="9" y="9" width="11" height="11" rx="2" />
+                  <path
+                    d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"
+                  />
+                </svg>
+                <span>Copy Snippet</span>
+              </button>
+            </div>
+            <pre class="code" id="cmdBlock" role="tabpanel" tabindex="0"></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONSOLE SHOWCASE -->
       <section id="console" class="sec">
         <div class="wrap">
-          <div class="sec-head">
+          <div class="sec-head" data-reveal>
             <div>
-              <h2>Actual Endpoint Console</h2>
+              <span class="sec-kicker">02 / ENDPOINT CONSOLE</span>
+              <h2>Inside the local console</h2>
               <p>
-                Real screenshots from the shipped desktop console running in
-                isolated demonstration mode. Works completely offline—no
-                external fonts, CDNs, or telemetry.
+                Preview the updated console in demonstration mode. Switch
+                between the incident overview and policy settings, or expand
+                either screenshot to inspect the details.
               </p>
             </div>
             <div
@@ -129,14 +434,18 @@
             >
               <button
                 type="button"
-                class="btn btn-ghost btn-xs active"
+                role="tab"
+                aria-selected="true"
+                class="tab-pill active"
                 data-shot="overview"
               >
                 Overview &amp; Evidence
               </button>
               <button
                 type="button"
-                class="btn btn-ghost btn-xs"
+                role="tab"
+                aria-selected="false"
+                class="tab-pill"
                 data-shot="management"
               >
                 Settings &amp; Policy
@@ -144,70 +453,193 @@
             </div>
           </div>
 
-          <div class="shot-frame">
-            <img
-              id="shotImg"
-              src="./assets/console-desktop.png"
-              alt="CryptoWarden 3.1 desktop console overview"
-            />
+          <div
+            class="shot-frame"
+            id="shotPanel"
+            role="tabpanel"
+            data-reveal
+            data-delay="80"
+          >
+            <div class="shot-topbar">
+              <div class="shot-window-dots" aria-hidden="true">
+                <i></i><i></i><i></i>
+              </div>
+              <div class="shot-address">
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="5" y="10" width="14" height="10" rx="2" />
+                  <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+                </svg>
+                <code>http://127.0.0.1:8001/ · Loopback Only</code>
+              </div>
+              <button
+                type="button"
+                id="expandShotBtn"
+                class="btn btn-ghost btn-xs"
+                aria-label="Inspect full screenshot"
+              >
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+                </svg>
+                <span>Expand</span>
+              </button>
+            </div>
+
+            <div
+              class="shot-viewport"
+              tabindex="0"
+              role="region"
+              aria-label="Scrollable console preview"
+            >
+              <img
+                id="shotImg"
+                width="1440"
+                height="1419"
+                src="./assets/console-desktop.png"
+                alt="CryptoWarden 3.1 desktop console overview"
+                loading="lazy"
+              />
+            </div>
+
             <div class="shot-caption">
               <span id="shotCaption">
                 Overview: analyzed event rate, canary health, open incidents,
                 and evidence-led review queue.
               </span>
-              <code>http://127.0.0.1:8001/ · Loopback Only</code>
+              <span class="shot-tag">CSP default-src 'none' · HttpOnly</span>
+            </div>
+          </div>
+
+          <div class="console-pillars" data-reveal data-delay="120">
+            <div class="pillar-item">
+              <strong>Isolated App Window</strong>
+              <span
+                >Launches cleanly in dedicated Edge/Chrome app mode via
+                <code>CryptoWarden.exe app</code>.</span
+              >
+            </div>
+            <div class="pillar-item">
+              <strong>Background System Tray</strong>
+              <span
+                >Closing the window keeps monitoring active. Reopen, copy key,
+                pause, or exit from the tray.</span
+              >
+            </div>
+            <div class="pillar-item">
+              <strong>Revision-Safe Policy</strong>
+              <span
+                >Changes require reason, diff preview, and automatic fallback if
+                collector restart fails.</span
+              >
             </div>
           </div>
         </div>
       </section>
 
+      <!-- ARCHITECTURE & SCORING -->
       <section id="architecture" class="sec">
         <div class="wrap">
-          <div class="sec-head">
+          <div class="sec-head" data-reveal>
             <div>
+              <span class="sec-kicker">03 / DETECTION ARCHITECTURE</span>
               <h2>Engineered to fail closed</h2>
               <p>
-                Built around verifiable local state, bounded queues, and honest
-                attribution boundaries.
+                Built around verifiable local state, bounded queues,
+                corroborated multi-file scoring, and honest OS attribution
+                boundaries.
               </p>
             </div>
           </div>
 
+          <!-- Pipeline Signal Flow -->
+          <div
+            class="pipeline-strip"
+            data-reveal
+            data-delay="60"
+            aria-label="Detection pipeline stages"
+          >
+            <div class="pipe-node">
+              <span class="pipe-idx">01</span>
+              <strong>Watchdog Observer</strong>
+              <small>Scoped local roots</small>
+            </div>
+            <div class="pipe-link" aria-hidden="true"><i></i></div>
+            <div class="pipe-node">
+              <span class="pipe-idx">02</span>
+              <strong>Bounded Intake</strong>
+              <small>Explicit overflow tracking</small>
+            </div>
+            <div class="pipe-link" aria-hidden="true"><i></i></div>
+            <div class="pipe-node">
+              <span class="pipe-idx">03</span>
+              <strong>Entropy &amp; Canary</strong>
+              <small>Sliding-window scoring</small>
+            </div>
+            <div class="pipe-link" aria-hidden="true"><i></i></div>
+            <div class="pipe-node">
+              <span class="pipe-idx">04</span>
+              <strong>SQLite Journal</strong>
+              <small>Durable incident record</small>
+            </div>
+            <div class="pipe-link" aria-hidden="true"><i></i></div>
+            <div class="pipe-node">
+              <span class="pipe-idx">05</span>
+              <strong>Loopback Console</strong>
+              <small>Guarded operator view</small>
+            </div>
+          </div>
+
           <div class="bento">
-            <div class="panel bento-7">
-              <h3>Explainable Multi-File Scoring</h3>
-              <p>
-                Single-file entropy spikes (like saving a ZIP or media file)
-                never trigger false alarms. Detections require a canary trip or
-                multi-file corroboration across a sliding window.
-              </p>
+            <div class="panel bento-7" data-reveal data-delay="80">
+              <div class="panel-head">
+                <div>
+                  <h3>Explainable Multi-File Scoring</h3>
+                  <p>
+                    High entropy in one ZIP or video file is not enough to
+                    trigger an alert. Detections require a canary trip or
+                    multi-file corroboration across a sliding window.
+                  </p>
+                </div>
+                <span class="panel-badge">Window: 10s</span>
+              </div>
               <div class="signal-list">
-                <div class="signal-item">
-                  <span>Canary integrity</span><span>+100</span>
+                <div class="signal-item signal-crit">
+                  <span>Canary integrity</span>
+                  <div class="signal-bar"><i style="width: 100%"></i></div>
+                  <code>+100</code>
                 </div>
                 <div class="signal-item">
-                  <span>Mass rename fanout</span><span>+35</span>
+                  <span>Mass rename fanout</span>
+                  <div class="signal-bar"><i style="width: 55%"></i></div>
+                  <code>+35</code>
                 </div>
                 <div class="signal-item">
-                  <span>Rapid mod rate</span><span>+25</span>
+                  <span>Rapid modification rate</span>
+                  <div class="signal-bar"><i style="width: 42%"></i></div>
+                  <code>+25</code>
                 </div>
                 <div class="signal-item">
-                  <span>Suspicious ext (.enc)</span><span>+25</span>
+                  <span>Suspicious ext (.enc / .crypt)</span>
+                  <div class="signal-bar"><i style="width: 42%"></i></div>
+                  <code>+25</code>
                 </div>
                 <div class="signal-item">
-                  <span>High entropy sequence</span><span>+20</span>
+                  <span>High entropy sequence</span>
+                  <div class="signal-bar"><i style="width: 34%"></i></div>
+                  <code>+20</code>
                 </div>
                 <div class="signal-item">
-                  <span>Entropy delta &ge; 1.5</span><span>+20</span>
+                  <span>Entropy delta &ge; 1.5</span>
+                  <div class="signal-bar"><i style="width: 34%"></i></div>
+                  <code>+20</code>
                 </div>
               </div>
             </div>
 
-            <div class="panel bento-5">
+            <div class="panel bento-5" data-reveal data-delay="120">
               <h3>Guarded Operator Response</h3>
               <p>
-                Manual termination is disabled by default and requires explicit
-                typed confirmation.
+                Manual termination stays disabled by default and requires
+                explicit typed confirmation plus process revalidation.
               </p>
               <ul class="kv-list">
                 <li>
@@ -227,11 +659,11 @@
               </ul>
             </div>
 
-            <div class="panel bento-5">
+            <div class="panel bento-5" data-reveal data-delay="140">
               <h3>Windows Desktop &amp; Tray</h3>
               <p>
-                Launches in an isolated Edge/Chrome app window and stays
-                resident in the Windows system tray.
+                Built as a standalone Windows executable with an isolated app
+                window and resident tray controller.
               </p>
               <ul class="kv-list">
                 <li>
@@ -249,11 +681,14 @@
               </ul>
             </div>
 
-            <div class="panel bento-7">
+            <div class="panel bento-7" data-reveal data-delay="160">
               <h3>Hardened Local Security &amp; Storage</h3>
               <p>
-                All incident evidence and policy revisions stay on your machine
-                under a private Windows SID DACL (<code>0700</code> on POSIX).
+                All incident evidence, canary manifests, and policy revisions
+                stay on your device under a private Windows SID DACL (<code
+                  >0700</code
+                >
+                on POSIX).
               </p>
               <ul class="kv-list">
                 <li>
@@ -278,110 +713,119 @@
         </div>
       </section>
 
-      <section id="downloads" class="sec">
+      <!-- RELEASE GATES & FAQ -->
+      <section id="boundaries" class="sec">
         <div class="wrap">
-          <div class="sec-head">
+          <div class="sec-head" data-reveal>
             <div>
-              <h2>
-                Download CryptoWarden
-                <span id="releaseVersionLabel">3.1.0</span>
-              </h2>
+              <span class="sec-kicker">04 / RELEASE GATES</span>
+              <h2>Qualification &amp; Technical FAQ</h2>
               <p>
-                Standalone Windows executable, Python wheel, and source archive
-                with SHA-256 verification.
+                Clear engineering boundaries regarding OS writer attribution,
+                background service mode, and local evidence storage.
               </p>
             </div>
           </div>
 
-          <div id="downloadContainer"></div>
-
-          <div class="cli-panel">
-            <div class="cli-head">
-              <div style="display: flex; gap: 0.45rem; flex-wrap: wrap">
-                <button
-                  type="button"
-                  class="btn btn-ghost btn-xs active"
-                  data-cmd="windows"
-                >
-                  Windows .exe
-                </button>
-                <button
-                  type="button"
-                  class="btn btn-ghost btn-xs"
-                  data-cmd="verify"
-                >
-                  Verify SHA-256
-                </button>
-                <button
-                  type="button"
-                  class="btn btn-ghost btn-xs"
-                  data-cmd="python"
-                >
-                  Python Wheel
-                </button>
-              </div>
-              <button
-                type="button"
-                id="copyCmdBtn"
-                class="btn btn-ghost btn-xs"
-              >
-                Copy Snippet
-              </button>
+          <div class="boundary-box" data-reveal data-delay="60">
+            <div class="boundary-icon" aria-hidden="true">
+              <svg class="ico" viewBox="0 0 24 24">
+                <path
+                  d="m10.3 3.9-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3.1l-8-14a2 2 0 0 0-3.4 0Z"
+                />
+                <path d="M12 9v4m0 3.5v.5" />
+              </svg>
             </div>
-            <pre class="code" id="cmdBlock"></pre>
+            <div>
+              <h3>Release Qualification Boundary</h3>
+              <p>
+                CryptoWarden 3.1 is a hardened endpoint monitoring and
+                operator-response candidate. The shipped watchdog collector
+                reports file changes without an authenticated OS writer
+                identity, so automatic process termination remains unavailable
+                to prevent killing unrelated software on coincidental I/O.
+                Review
+                <a
+                  href="https://github.com/Ayaan-22/CryptoWarden/blob/main/docs/RELEASE_GATES.md"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-link"
+                  ><code>docs/RELEASE_GATES.md</code></a
+                >
+                and
+                <a
+                  href="https://github.com/Ayaan-22/CryptoWarden/blob/main/SECURITY.md"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-link"
+                  ><code>SECURITY.md</code></a
+                >
+                for complete qualification criteria.
+              </p>
+            </div>
           </div>
-        </div>
-      </section>
 
-      <section id="boundaries" class="sec">
-        <div class="wrap">
-          <div class="boundary-box">
-            <h3>Release Qualification Boundary</h3>
-            <p>
-              CryptoWarden 3.1 is a hardened endpoint monitoring and
-              operator-response candidate. The shipped watchdog collector
-              reports file changes without an authenticated OS writer identity,
-              so automatic process termination stays unavailable to prevent
-              killing unrelated software on coincidental I/O. See
-              <code>docs/RELEASE_GATES.md</code> and
-              <code>SECURITY.md</code> for full qualification details.
-            </p>
-          </div>
-
-          <div class="faq-list" aria-label="Technical FAQ">
+          <div
+            class="faq-list"
+            aria-label="Technical FAQ"
+            data-reveal
+            data-delay="100"
+          >
             <details class="faq-item">
               <summary>
                 How does CryptoWarden catch ransomware without cloud signatures?
               </summary>
-              <p>
-                CryptoWarden places collision-resistant canary files inside
-                protected folders and monitors sliding-window file behavior
-                (modification rate, mass renames, suspicious extensions, and
-                Shannon entropy deltas). Any canary trip or corroborated
-                multi-file sequence generates a durable incident locally.
-              </p>
+              <div class="faq-body">
+                <p>
+                  CryptoWarden places collision-resistant canary files inside
+                  protected folders and monitors sliding-window file behavior
+                  (modification rate, mass renames, suspicious extensions, and
+                  Shannon entropy deltas). Any canary trip or corroborated
+                  multi-file sequence generates a durable incident locally.
+                </p>
+              </div>
             </details>
             <details class="faq-item">
               <summary>
                 What happens when I close the desktop app window?
               </summary>
-              <p>
-                On Windows, <code>CryptoWarden.exe</code> runs a native system
-                tray controller. Closing the Edge/Chrome app window keeps
-                monitoring active in the background; you can reopen the console,
-                copy the session key, pause/resume, or exit from the tray icon.
-              </p>
+              <div class="faq-body">
+                <p>
+                  On Windows, <code>CryptoWarden.exe</code> runs a native system
+                  tray controller. Closing the Edge/Chrome app window keeps
+                  monitoring active in the background. You can reopen the
+                  console, copy the session key, pause/resume, or exit from the
+                  tray icon.
+                </p>
+              </div>
             </details>
             <details class="faq-item">
               <summary>
                 Where are incidents, logs, and configuration stored?
               </summary>
-              <p>
-                Runtime state lives in <code>.cryptowarden/</code> next to
-                <code>CryptoWarden.exe</code> (or your config file), secured
-                with a private Windows SID DACL (<code>0700</code> on POSIX).
-                Nothing is ever sent off your machine.
-              </p>
+              <div class="faq-body">
+                <p>
+                  Runtime state lives in <code>.cryptowarden/</code> next to
+                  <code>CryptoWarden.exe</code> (or your config file), secured
+                  with a private Windows SID DACL (<code>0700</code> on POSIX).
+                  Nothing is ever sent off your machine.
+                </p>
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary>
+                How do I verify the integrity of CryptoWarden.exe before running
+                it?
+              </summary>
+              <div class="faq-body">
+                <p>
+                  Run
+                  <code>Get-FileHash .\CryptoWarden.exe -Algorithm SHA256</code>
+                  in PowerShell and compare the output against the SHA-256
+                  digest displayed in the Download Center above. You can also
+                  copy the exact verification command from the terminal tabs.
+                </p>
+              </div>
             </details>
           </div>
         </div>
@@ -389,14 +833,90 @@
     </main>
 
     <footer class="footer">
-      <div class="wrap footer-inner">
+      <div class="wrap footer-grid">
+        <div class="footer-brand">
+          <a href="#top" class="brand">
+            <span class="brand-mark">
+              <img src="./favicon.svg" alt="" width="24" height="24" />
+            </span>
+            <span class="brand-name">CryptoWarden</span>
+            <span class="ver-tag" id="footerVersion">v3.1.0</span>
+          </a>
+          <p>
+            Local endpoint file monitoring, durable incident evidence, and
+            guarded operator response. No cloud account required.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Portal</h4>
+          <a href="#downloads">Downloads</a>
+          <a href="#console">Endpoint Console</a>
+          <a href="#architecture">Architecture</a>
+          <a href="#boundaries">Release Gates</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Documentation</h4>
+          <a
+            href="https://github.com/Ayaan-22/CryptoWarden"
+            target="_blank"
+            rel="noopener noreferrer"
+            >GitHub Repository</a
+          >
+          <a
+            href="https://github.com/Ayaan-22/CryptoWarden/releases"
+            target="_blank"
+            rel="noopener noreferrer"
+            >All Releases</a
+          >
+          <a
+            href="https://github.com/Ayaan-22/CryptoWarden/blob/main/docs/RELEASE_GATES.md"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Release Gates</a
+          >
+          <a
+            href="https://github.com/Ayaan-22/CryptoWarden/blob/main/SECURITY.md"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Security Policy</a
+          >
+        </div>
+      </div>
+
+      <div class="wrap footer-bottom">
         <span>CryptoWarden 3.1.0 · Local Endpoint Behavior Monitor</span>
-        <span
-          >Zero external runtime dependencies · Self-hosted release portal</span
-        >
+        <span>Distributed through GitHub Releases</span>
       </div>
     </footer>
 
-    <div id="toast" class="toast" hidden role="status"></div>
+    <!-- Screenshot Inspection Modal -->
+    <dialog
+      id="shotModal"
+      class="modal"
+      aria-modal="true"
+      aria-labelledby="shotModalTitle"
+    >
+      <div class="modal-backdrop" data-modal-close></div>
+      <div class="modal-dialog">
+        <div class="modal-head">
+          <span id="shotModalTitle">CryptoWarden Endpoint Console</span>
+          <button
+            type="button"
+            id="closeModalBtn"
+            class="btn btn-ghost btn-xs"
+            aria-label="Close expanded screenshot"
+          >
+            Close (Esc)
+          </button>
+        </div>
+        <div class="modal-body">
+          <img id="shotModalImg" alt="" />
+        </div>
+      </div>
+    </dialog>
+
+    <div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
   </body>
 </html>

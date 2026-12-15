@@ -1,5 +1,50 @@
 "use strict";
 const $ = (id) => document.getElementById(id);
+const THEME_STORAGE_KEY = "cw-console-theme";
+function getSavedTheme() {
+  try {
+    const saved = localStorage.getItem(THEME_STORAGE_KEY);
+    return saved === "light" || saved === "dark" ? saved : "dark";
+  } catch {
+    return "dark";
+  }
+}
+function applyTheme(theme) {
+  const next = theme === "light" ? "light" : "dark";
+  document.documentElement.dataset.theme = next;
+  const toLight = next === "dark";
+  document.querySelectorAll("[data-theme-toggle]").forEach((btn) => {
+    const use = btn.querySelector("use");
+    const label = btn.querySelector("span");
+    if (use) use.setAttribute("href", toLight ? "#i-sun" : "#i-moon");
+    if (label) {
+      label.textContent =
+        btn.id === "loginThemeToggle"
+          ? toLight
+            ? "Light mode"
+            : "Dark mode"
+          : toLight
+            ? "Light"
+            : "Dark";
+    }
+    btn.setAttribute(
+      "aria-label",
+      toLight ? "Switch to light mode" : "Switch to dark mode",
+    );
+    btn.title = btn.getAttribute("aria-label");
+  });
+}
+applyTheme(getSavedTheme());
+document.querySelectorAll("[data-theme-toggle]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const next =
+      document.documentElement.dataset.theme === "light" ? "dark" : "light";
+    applyTheme(next);
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, next);
+    } catch {}
+  });
+});
 const filePreview = location.protocol === "file:";
 if (filePreview) {
   $("loginForm").hidden = true;
@@ -78,11 +123,12 @@ function setView(view) {
   document
     .querySelectorAll(".view")
     .forEach((node) => (node.hidden = node.id !== view + "View"));
-  document
-    .querySelectorAll(".nav-item")
-    .forEach((node) =>
-      node.classList.toggle("active", node.dataset.view === view),
-    );
+  document.querySelectorAll(".nav-item").forEach((node) => {
+    const current = node.dataset.view === view;
+    node.classList.toggle("active", current);
+    if (current) node.setAttribute("aria-current", "page");
+    else node.removeAttribute("aria-current");
+  });
   $("pageTitle").replaceChildren(
     document.createTextNode(titles[view][0]),
     el("span", "heading-dot", "."),
@@ -144,7 +190,12 @@ async function api(path, options = {}) {
   }
   if (!response.ok) {
     if (response.status === 401 && path !== "/api/session") lock(false);
-    throw new Error(data.error || "Request failed");
+    throw new Error(
+      String(data.error || "Request failed").replace(
+        /(\d)\u2013(?=\d)/g,
+        "$1 to ",
+      ),
+    );
   }
   return data;
 }
@@ -244,7 +295,9 @@ async function lock(revoke = true) {
   $("loginError").textContent = "";
   $("accessKey").focus();
 }
-$("logoutButton").addEventListener("click", () => lock());
+for (const button of [$("logoutButton"), $("compactLock")]) {
+  button.addEventListener("click", () => lock());
+}
 setInterval(() => {
   if (state.socket?.readyState === WebSocket.OPEN) {
     state.socket.send("ping");
@@ -307,9 +360,9 @@ function render() {
   const warning = s.health !== "running" || s.stats.open_incidents > 0;
   $("postureBanner").classList.toggle("warning", warning);
   $("postureTitle").textContent = s.demo
-    ? "Demonstration workspace — no live endpoint actions"
+    ? "Demonstration workspace: no live endpoint actions"
     : s.health === "paused"
-      ? "Monitoring is paused — console controls remain available"
+      ? "Monitoring is paused: console controls remain available"
       : s.health === "updating"
         ? "Updating collection policy"
         : s.health === "degraded"
@@ -512,7 +565,7 @@ function renderProtection() {
     ["Analysis errors", number(s.stats.analysis_errors)],
     ["Analysis skipped", number(s.stats.analysis_skipped)],
     ["UI messages dropped", number(s.runtime.ui_dropped)],
-    ["Automatic response", "Unavailable — no qualified attribution"],
+    ["Automatic response", "Unavailable: no qualified attribution"],
   ];
   $("healthList").replaceChildren(
     ...health.map(([key, value]) => {
@@ -586,11 +639,16 @@ function renderDetails() {
       "Actor",
       item.process
         ? item.process.name + " · PID " + item.process.pid
-        : "Unresolved — no writer identity",
+        : "Unresolved: no writer identity",
     ),
     detailLine("Attribution", item.attribution),
     detailLine("Outcome", item.action.status.replaceAll("_", " ")),
-    detailLine("Reason", item.action.reason),
+    detailLine(
+      "Reason",
+      state.snapshot.demo
+        ? item.action.reason?.replace(" \u2014 ", ". ")
+        : item.action.reason,
+    ),
     detailLine("Incident ID", item.id),
     el(
       "p",
@@ -1034,7 +1092,12 @@ document
     button.addEventListener("click", () => $(button.dataset.close).close()),
   );
 document.addEventListener("keydown", (event) => {
-  if (!state.snapshot || $("appShell").hidden) return;
+  if (
+    !state.snapshot ||
+    $("app").hidden ||
+    document.querySelector("dialog[open]")
+  )
+    return;
   if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
     event.preventDefault();
     setView("incidents");

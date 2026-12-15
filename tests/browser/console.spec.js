@@ -18,7 +18,7 @@ test("login, incident evidence, acknowledgment, export and lock", async ({ page 
   await page.getByLabel("Search incidents").fill("Canary");
   await expect(page.locator("#incidentRows tr")).toHaveCount(1);
   await page.locator("#incidentRows .row-open").click();
-  await expect(page.getByText("Unresolved — no writer identity", { exact: true })).toBeVisible();
+  await expect(page.getByText("Unresolved: no writer identity", { exact: true })).toBeVisible();
   await expect(page.getByRole("button", { name: "Terminate captured process" })).toBeDisabled();
   await page.getByRole("button", { name: "Acknowledge incident", exact: true }).click();
   await expect(page.getByRole("button", { name: "Acknowledge incident", exact: true })).toBeDisabled();
@@ -39,7 +39,7 @@ test("offline assets, mobile layout and health scope", async ({ page }) => {
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.locator(".nav-item[data-view='protection']").click();
   await expect(page.getByRole("heading", { name: "Process context", exact: true })).toBeVisible();
-  await expect(page.getByText("Unavailable — no qualified attribution", { exact: true })).toBeVisible();
+  await expect(page.getByText("Unavailable: no qualified attribution", { exact: true })).toBeVisible();
   expect(external).toEqual([]);
 });
 test("bad key does not unlock the console", async ({ page }) => {
