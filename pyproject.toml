@@ -23,7 +23,7 @@ cryptowarden = "src.main:main"
 include = ["src*", "dashboard*"]
 
 [tool.setuptools.package-data]
-dashboard = ["*.html", "*.css", "*.js"]
+dashboard = ["*.html", "*.css", "*.js", "*.svg"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
