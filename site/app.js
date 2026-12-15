@@ -137,6 +137,10 @@ if ($("themeToggle")) {
     const next =
       document.documentElement.dataset.theme === "light" ? "dark" : "light";
     applySiteTheme(next);
+    // Switch text and surfaces together without interrupting motion or reveals.
+    for (const animation of document.getAnimations()) {
+      if (animation.transitionProperty?.endsWith("color")) animation.finish();
+    }
     try {
       localStorage.setItem(SITE_THEME_KEY, next);
     } catch {}

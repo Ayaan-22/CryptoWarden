@@ -114,6 +114,26 @@ test("checksums stay available if clipboard access is denied", async ({
   }
 });
 
+test("portal contrast holds from the first frame of each theme switch", async ({
+  page,
+}) => {
+  await page.goto(portal);
+  for (const theme of ["light", "dark"]) {
+    // Freeze transitions in the click task so runner speed cannot hide a flash.
+    await page.locator("#themeToggle").evaluate((button) => {
+      button.click();
+      for (const animation of document.getAnimations()) {
+        if (animation instanceof CSSTransition) {
+          animation.pause();
+          animation.currentTime = 0;
+        }
+      }
+    });
+    await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
+    expect(await lowContrast(page), theme).toEqual([]);
+  }
+});
+
 for (const theme of ["dark", "light"]) {
   test(
     theme + " download layouts, contrast, simulation and menu",
