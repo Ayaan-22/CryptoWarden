@@ -72,7 +72,7 @@ test("offline portal retains all release targets, snippets and keyboard controls
   await page.locator('[data-shot="overview"]').press("End");
   await expect(page.locator("#shotImg")).toHaveAttribute(
     "src",
-    "./assets/console-management-desktop.png",
+    "./assets/console-management-desktop.webp",
   );
   await page.locator("#expandShotBtn").click();
   await expect(page.locator("#shotModal")).toBeVisible();
@@ -83,7 +83,7 @@ test("offline portal retains all release targets, snippets and keyboard controls
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   await expect(page.locator("#shotImg")).toHaveAttribute(
     "src",
-    "./assets/console-desktop-light.png",
+    "./assets/console-desktop-light.webp",
   );
   await expect(page.locator("#pauseSim")).toBeHidden();
   expect(
