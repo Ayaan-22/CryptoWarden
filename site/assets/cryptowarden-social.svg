@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title description">
+  <title id="title">CryptoWarden ransomware behavior detection software</title>
+  <desc id="description">A dark teal branded card reading See the first signs of ransomware, for Windows and Python.</desc>
+  <defs>
+    <linearGradient id="background" x2="1" y2="1">
+      <stop stop-color="#06080b" />
+      <stop offset="1" stop-color="#101a21" />
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#0d9488" stop-opacity=".3" />
+      <stop offset="1" stop-color="#0d9488" stop-opacity="0" />
+    </radialGradient>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M36 0H0V36" fill="none" stroke="#9fe8df" stroke-opacity=".055" />
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" rx="0" fill="url(#background)" />
+  <ellipse cx="990" cy="300" rx="440" ry="390" fill="url(#glow)" />
+  <rect width="1200" height="630" fill="url(#grid)" />
+  <rect x="38" y="38" width="1124" height="554" rx="24" fill="#0b0e14" fill-opacity=".56" stroke="#ffffff" stroke-opacity=".12" />
+  <g transform="translate(78 76)">
+    <rect width="54" height="54" rx="14" fill="#0f172a" />
+    <path d="M27 8 10 14.4v12.8C10 38.7 27 45.5 27 45.5s17-6.8 17-18.3V14.4L27 8Z" fill="#0d9488" stroke="#5eead4" stroke-width="2" stroke-linejoin="round" />
+    <path d="m19 27 5.5 5.5L36 21" fill="none" stroke="#f8fafc" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="72" y="36" fill="#f3f6fa" font-family="Segoe UI,Arial,sans-serif" font-size="28" font-weight="700">CryptoWarden</text>
+    <text x="1040" y="34" text-anchor="end" fill="#5eead4" font-family="Segoe UI,Arial,sans-serif" font-size="15" letter-spacing="2">WINDOWS · PYTHON</text>
+  </g>
+  <g font-family="Segoe UI,Arial,sans-serif">
+    <rect x="80" y="178" width="353" height="38" rx="19" fill="#10b981" fill-opacity=".12" stroke="#34d399" stroke-opacity=".38" />
+    <circle cx="101" cy="197" r="5" fill="#34d399" />
+    <text x="118" y="203" fill="#a7f3d0" font-size="14" font-weight="700" letter-spacing="1.4">LOCAL MONITORING · NO CLOUD REQUIRED</text>
+    <text x="80" y="315" fill="#f3f6fa" font-size="72" font-weight="750" letter-spacing="-2">See the first signs</text>
+    <text x="80" y="397" fill="#5eead4" font-size="72" font-weight="750" letter-spacing="-2">of ransomware.</text>
+    <text x="82" y="463" fill="#a5b0c0" font-size="25">Local file behavior monitoring with evidence on your device.</text>
+  </g>
+  <path d="M80 520H1120" stroke="#ffffff" stroke-opacity=".12" />
+  <text x="80" y="558" fill="#8d9bab" font-family="Segoe UI,Arial,sans-serif" font-size="17">CANARY ALERTS  ·  FILE ENTROPY SCORING  ·  VERIFIED DOWNLOADS</text>
+</svg>

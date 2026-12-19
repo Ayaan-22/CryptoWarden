@@ -49,13 +49,13 @@ const FALLBACK_RELEASES = {
 
 const SHOTS = {
   overview: {
-    src: "./assets/console-desktop.png",
+    src: "./assets/console-desktop.webp",
     alt: "CryptoWarden 3.1 desktop console overview",
     caption:
       "Overview: analyzed event rate, canary health, open incidents, and evidence-led review queue.",
   },
   management: {
-    src: "./assets/console-management-desktop.png",
+    src: "./assets/console-management-desktop.webp",
     alt: "CryptoWarden 3.1 settings and policy management",
     caption:
       "Settings & control: pause/resume collectors, edit protected directories, and review policy diffs.",
@@ -595,7 +595,7 @@ function updatePreview() {
   const selected = document.querySelector('[data-shot][aria-selected="true"]');
   const item = SHOTS[selected.dataset.shot];
   const light = document.documentElement.dataset.theme === "light";
-  const src = light ? item.src.replace(".png", "-light.png") : item.src;
+  const src = light ? item.src.replace(".webp", "-light.webp") : item.src;
   if (shotImg.getAttribute("src") === src) return;
   shotImg.classList.add("is-switching");
   shotImg.onload = () => shotImg.classList.remove("is-switching");
