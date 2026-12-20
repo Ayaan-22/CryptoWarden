@@ -5,6 +5,9 @@ on:
     branches: ["main"]
     paths:
       - "site/**"
+      - "tools/build-site-seo.cjs"
+      - "package.json"
+      - "vercel.json"
       - ".github/workflows/deploy-site.yml"
   workflow_dispatch:
 
@@ -26,12 +29,20 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Build SEO site
+        env:
+          SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
+        run: npm run build:site
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: "site"
+          path: "dist-site"
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4

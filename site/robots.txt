@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ayaan-22.github.io/CryptoWarden/sitemap.xml
+Sitemap: __SITE_URL__/sitemap.xml

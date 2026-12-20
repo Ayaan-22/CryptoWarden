@@ -118,12 +118,19 @@ There is no file rollback, protected backup, Windows driver, anti-tamper service
 .venv\Scripts\python -m ruff check src tests tools
 .venv\Scripts\python -m ruff format --check src tests tools
 npm ci --ignore-scripts
+npm run build:site
 npm run format:check
 npm run test:ui
 .venv\Scripts\python -m build --no-isolation
 ```
 
 Browser tests use installed Edge on Windows; on Linux, install Chromium with `node node_modules/@playwright/test/cli.js install --with-deps chromium`. Tests prohibit real process kills and use disposable directories. Their live integration starts watchdog and the console only against a temporary root.
+
+### Download portal SEO build
+
+The source portal lives in `site/`; deployment metadata is generated into the ignored `dist-site/` directory. Set `SITE_URL` to the public site origin and any repository path before a local production build. Copy `.env.example` to `.env` for local settings. The builder also reads Vercel's deployment URL variables, marks Vercel preview builds `noindex`, and does not print the resolved site URL.
+
+GitHub Pages builds the portal with the repository Pages address and deploys `dist-site/`. Vercel uses `vercel.json` to run the same builder and publish that output directory; its project production URL is read at build time. `SITE_NOINDEX=1` can force noindex metadata for any staging build.
 
 Runtime and development locks pin exact versions with release hashes. Regenerate only from an intentional environment using `tools/lock_dependencies.py`, review changes, audit dependencies, and rerun the compatibility matrix. Do not install a production runtime from unconstrained latest versions.
 

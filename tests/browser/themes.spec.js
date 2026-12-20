@@ -3,7 +3,7 @@ const path = require("node:path");
 const { pathToFileURL } = require("node:url");
 const { lowContrast } = require("./theme-contrast.cjs");
 const release = require("../../site/releases.json");
-const portal = pathToFileURL(path.resolve("site/index.html")).href;
+const portal = pathToFileURL(path.resolve("dist-site/index.html")).href;
 
 const errors = new WeakMap();
 test.beforeEach(async ({ page }) => {
@@ -38,6 +38,21 @@ async function layout(page, width) {
     String(width),
   ).toBe(0);
 }
+
+test("SEO build emits deployment metadata and structured data from the site URL setting", async ({ page }) => {
+  await page.goto(portal);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    "href",
+    "https://cryptowarden.test/",
+  );
+  await expect(page.locator('meta[property="og:url"]')).toHaveAttribute(
+    "content",
+    "https://cryptowarden.test/",
+  );
+  const graph = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
+  expect(graph["@graph"].some((item) => item["@type"] === "SoftwareApplication")).toBe(true);
+  expect(JSON.stringify(graph)).not.toContain("__SITE_URL__");
+});
 
 test("offline portal retains all release targets, snippets and keyboard controls with reduced motion", async ({
   page,

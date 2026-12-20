@@ -3,6 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="author" content="Ayaan Irfan" />
     <meta
       name="google-site-verification"
       content="3zCPPJOKAet2D_y2Cp_ZQlfQMbExNfv8vYU0je-PF7I"
@@ -14,9 +15,10 @@
       name="description"
       content="CryptoWarden monitors ransomware behavior on Windows and Python, with local canary alerts, file entropy scoring, verified downloads, and an offline console."
     />
-    <link rel="canonical" href="https://ayaan-22.github.io/CryptoWarden/" />
+    <link rel="canonical" href="__SITE_URL__/" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:site_name" content="CryptoWarden" />
     <meta
       property="og:title"
@@ -28,12 +30,13 @@
     />
     <meta
       property="og:url"
-      content="https://ayaan-22.github.io/CryptoWarden/"
+      content="__SITE_URL__/"
     />
     <meta
       property="og:image"
-      content="https://ayaan-22.github.io/CryptoWarden/assets/cryptowarden-social.png"
+      content="__SITE_URL__/assets/cryptowarden-social.png"
     />
+    <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta
@@ -51,7 +54,11 @@
     />
     <meta
       name="twitter:image"
-      content="https://ayaan-22.github.io/CryptoWarden/assets/cryptowarden-social.png"
+      content="__SITE_URL__/assets/cryptowarden-social.png"
+    />
+    <meta
+      name="twitter:image:alt"
+      content="CryptoWarden ransomware behavior detection software for Windows and Python"
     />
     <script type="application/ld+json">
       {
@@ -59,14 +66,38 @@
         "@graph": [
           {
             "@type": "WebSite",
-            "@id": "https://ayaan-22.github.io/CryptoWarden/#website",
-            "url": "https://ayaan-22.github.io/CryptoWarden/",
+            "@id": "__SITE_URL__/#website",
+            "url": "__SITE_URL__/",
             "name": "CryptoWarden",
-            "inLanguage": "en"
+            "description": "CryptoWarden monitors ransomware behavior on Windows and Python, with local canary alerts, file entropy scoring, verified downloads, and an offline console.",
+            "inLanguage": "en",
+            "publisher": {
+              "@id": "__SITE_URL__/#ayaan-irfan"
+            }
+          },
+          {
+            "@type": "WebPage",
+            "@id": "__SITE_URL__/#webpage",
+            "url": "__SITE_URL__/",
+            "name": "CryptoWarden | Ransomware Behavior Detection Software",
+            "description": "CryptoWarden monitors ransomware behavior on Windows and Python, with local canary alerts, file entropy scoring, verified downloads, and an offline console.",
+            "inLanguage": "en",
+            "isPartOf": {
+              "@id": "__SITE_URL__/#website"
+            },
+            "about": {
+              "@id": "__SITE_URL__/#software-app"
+            },
+            "primaryImageOfPage": {
+              "@type": "ImageObject",
+              "url": "__SITE_URL__/assets/cryptowarden-social.png",
+              "width": 1200,
+              "height": 630
+            }
           },
           {
             "@type": "Person",
-            "@id": "https://ayaan-22.github.io/CryptoWarden/#ayaan-irfan",
+            "@id": "__SITE_URL__/#ayaan-irfan",
             "name": "Ayaan Irfan",
             "jobTitle": "BS Cyber Security Student",
             "knowsAbout": [
@@ -79,17 +110,76 @@
             ]
           },
           {
+            "@type": "SoftwareApplication",
+            "@id": "__SITE_URL__/#software-app",
+            "name": "CryptoWarden",
+            "applicationCategory": "SecurityApplication",
+            "applicationSubCategory": "Ransomware Behavior Monitor",
+            "operatingSystem": "Windows 10, Windows 11, Linux",
+            "softwareVersion": "3.1.0",
+            "description": "CryptoWarden monitors ransomware behavior on Windows and Python, with local canary alerts, file entropy scoring, verified downloads, and an offline console.",
+            "url": "__SITE_URL__/",
+            "downloadUrl": "https://github.com/Ayaan-22/CryptoWarden/releases/download/v3.1.0/CryptoWarden.exe",
+            "screenshot": "__SITE_URL__/assets/console-desktop.webp",
+            "author": {
+              "@id": "__SITE_URL__/#ayaan-irfan"
+            },
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            }
+          },
+          {
             "@type": "SoftwareSourceCode",
-            "@id": "https://ayaan-22.github.io/CryptoWarden/#software",
+            "@id": "__SITE_URL__/#software",
             "name": "CryptoWarden",
             "description": "CryptoWarden monitors ransomware behavior on Windows and Python, with local canary alerts, file entropy scoring, verified downloads, and an offline console.",
-            "url": "https://ayaan-22.github.io/CryptoWarden/",
+            "url": "__SITE_URL__/",
             "codeRepository": "https://github.com/Ayaan-22/CryptoWarden",
             "programmingLanguage": ["Python", "JavaScript"],
             "operatingSystem": "Windows, Linux",
             "creator": {
-              "@id": "https://ayaan-22.github.io/CryptoWarden/#ayaan-irfan"
+              "@id": "__SITE_URL__/#ayaan-irfan"
             }
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "__SITE_URL__/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How does CryptoWarden catch ransomware without cloud signatures?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "CryptoWarden places collision-resistant canary files inside protected folders and monitors sliding-window file behavior (modification rate, mass renames, suspicious extensions, and Shannon entropy deltas). Any canary trip or corroborated multi-file sequence generates a durable incident locally."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What happens when I close the desktop app window?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "On Windows, CryptoWarden.exe runs a native system tray controller. Closing the Edge/Chrome app window keeps monitoring active in the background. You can reopen the console, copy the session key, pause/resume, or exit from the tray icon."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Where are incidents, logs, and configuration stored?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Runtime state lives in .cryptowarden/ next to CryptoWarden.exe (or your config file), secured with a private Windows SID DACL (0700 on POSIX). Nothing is ever sent off your machine."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I verify the integrity of CryptoWarden.exe before running it?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Run Get-FileHash .\\CryptoWarden.exe -Algorithm SHA256 in PowerShell and compare the output against the SHA-256 digest displayed in the Download Center. You can also copy the exact verification command from the terminal tabs."
+                }
+              }
+            ]
           }
         ]
       }
@@ -581,6 +671,7 @@
                 src="./assets/console-desktop.webp"
                 alt="CryptoWarden 3.1 desktop console overview"
                 loading="lazy"
+                decoding="async"
               />
             </div>
 
